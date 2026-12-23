@@ -1,0 +1,7 @@
+[configuration]
+entry_symbol = "omni_physics_library_init"
+compatibility_minimum = "4.3"
+
+[libraries]
+android.arm64 = "res://bin/libomni_physics.android.template_release.arm64.so"
+linux.x86_64 = "res://bin/libomni_physics.linux.template_release.x86_64.so"

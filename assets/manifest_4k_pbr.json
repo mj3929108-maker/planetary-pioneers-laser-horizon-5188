@@ -1,0 +1,120 @@
+{
+  "project": "Planetary Pioneers: Laser Horizon",
+  "strictAntiCubePolicy": true,
+  "assets": [
+    {
+      "id": "asset-veh-glb",
+      "category": "vehicle",
+      "name": "Lunar_Rover_from_the_Movie_Moon_.glb",
+      "resPath": "res://assets/models/vehicle_hero_4k.glb",
+      "source": "Sketchfab API",
+      "externalUid": "80030560a5a84b67903ff705291445b7",
+      "tripoTaskId": "",
+      "resolution": "4K",
+      "polyCount": 245047,
+      "boundingBoxMeters": [
+        2.1,
+        1.9,
+        4.7
+      ],
+      "rotationFixedDeg": 180,
+      "colliderGenerated": "VehicleBody3D",
+      "downloadUrl": "https://sketchfab-prod-media.s3.amazonaws.com/archives/80030560a5a84b67903ff705291445b7/glb/64ca8e5fc3bc4cbbb55525565bbddcc1/lunar_rover_from_the_movie_moon.glb?AWSAccessKeyId=ASIAZ4EAQ242FRNIWSTB&Signature=A7F1KaPl0rGzJySMJ3Cjh2gTltU%3D&x-amz-security-token=IQoJb3JpZ2luX2VjEIT%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FwEaCWV1LXdlc3QtMSJHMEUCIQDjwNXVFOnASe6zxuhM0v41oRy%2FnS%2Fh1446lZa97lcZBQIgaPJg157VGAOE6i%2BWktbxtCgzz%2BK4EOoxOwfeDGyLYYsqwQUITBAAGgw2Nzg4NzQzNzE4OTIiDBYWJOr7zfO1KK6HHCqeBQ6SAws4eA6rpc1dyZHJIXQVkqra%2F%2FQJZXLYs9IV68plZlh6C5u7EzA419P%2Bj%2BZfp5yB8nFKltdrJY%2Br8IgbKqR8SCgOFQ0GHTeG5dMVhJO9ys%2BPtfm%2BXYMdZYg0U8DZDG9pqteUjaI9Sk5sSQHu8XG6hO%2F1Z2UrjQY2VJScFBfauSDaqXczU9wSkehk6Og2nbJh3XywTheT%2Bi85QDKlj2Z9vIREKowlKDfr4FrqeSaVhVDvcBDKvZb9CIG%2B8tzg4Bi6%2BEDgSzrW99eMhtT5YtTIY0jeNtPSaoyhSc5rnXF7PclhZztcMah7kx8B6B6JwdN5GWjcfpqUtGuqEClW0xmJxipINkW17ue7Yg3K0pl0ZbVAXJ0aYipbcg0ZKxy8hKEgMRtui4DpcMtg2HKOT7JroZdS9tCXofhWiGxI%2BEPacDsZ3vb%2Fo1c%2F1MSH7B%2BpZC8%2BKFhusVKWFupLq70%2Br8cqvG3jN5y3a0BMGBt%2FnPOvn0Xi5QWpTcoaydOBmqXtTShNBY4smYRSwSYkJdLy3Arq%2BXOODchD5hYRgmDVGNNtOcuhl%2FROISTliykWvDL%2BZ3KuEmU0nejzlqWtwDiM%2BV6v1rCsB3P68EXvRE60rW4SiGGMVVeCfk0E0eV8NZx0BpZCdAy4%2F5jQ6XZW6hfHsDonOBdTdBR9lBjtVnUSNh2GCx8lo3T8TrwetTuV1IkZ%2BLSC%2Bt9EB1JBz2ttiwFTgg63SvtvDP9ZZ%2FLG5VQDBfdcZzPyQ8QrAHHqf4f2eAgDYGae9Xsi2kUy8pCEBhZz2mEhkbHqvaO10w%2Fc%2FlVVs3ZEdmyT6mP02161NWJ4jmj8rMiJl%2BOVbT9jwg04fRhcNbjPVIi%2FfJtctiAOCsUPCdyGlBm8QcgdRAxzy2aNQz8w4Lyw2QY6ogF6y4rIV9Z03Va2uix%2B22a5mSMd0bFbNjMcenX3XNrvtvR73W%2FLO6F1rpshJK%2FQpv6BzekIEY74r%2B9bMJZFw13m1VHgzhzkFXqtGQxlBMW78STSg9%2FiJYq6h%2B1yMLA0obtnRZHwkrvwTPlChvnIGVZixMTzTHay%2FAIDvAdSe7yE%2BSsO2IqOw0MkjeTPANCagkxYVvQ7gWAY3xq6UPzP0eBXMQU%3D&Expires=1798058933"
+    },
+    {
+      "id": "asset-char-glb",
+      "category": "character",
+      "name": "Franz_Viehb_ck_s_Sokol_Space_Suit.glb",
+      "resPath": "res://assets/models/operator_ik_4k.glb",
+      "source": "Sketchfab API",
+      "externalUid": "a2d679620a254660b12c7274de9bfc07",
+      "tripoTaskId": "",
+      "resolution": "4K",
+      "polyCount": 200000,
+      "boundingBoxMeters": [
+        0.8,
+        1.82,
+        0.5
+      ],
+      "rotationFixedDeg": 180,
+      "colliderGenerated": "CharacterBody3D",
+      "downloadUrl": "https://sketchfab-prod-media.s3.amazonaws.com/archives/a2d679620a254660b12c7274de9bfc07/glb/044d8244dab648d7a06ffc107e1a84e0/franz_viehbocks_sokol_space_suit.glb?AWSAccessKeyId=ASIAZ4EAQ242IN46HOMO&Signature=p4WWKUYvvORUsTBxEIAVwgDtjOE%3D&x-amz-security-token=IQoJb3JpZ2luX2VjEIX%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FwEaCWV1LXdlc3QtMSJIMEYCIQDdABt2bUoS3i4oX%2F%2BlZ8nydVuASU84NqYCxsdCP8gOagIhANaJl3V1R%2B3eBPiFd3wDJn9u7wqIn6wdOcRv0mECnJ5PKsEFCE0QABoMNjc4ODc0MzcxODkyIgzmdLWngOsxrJVZyBIqngVNdISjfD3i2pe0jAW8LdjV%2BdxRuUJW0WVhv9UqIBks%2Ft6yB0FhvWhBgDSY4CMPMK%2BEyAg9srDBI%2FjvF8dBIuPGGz6z4%2FIvA5yBSwobcWkGTTE4TLFhRs99KEtFarapWQ4psCzrNnetWOsfxyELviMKG%2FNvINUnG5%2FsfrBOEOYQRy2uv%2FTb3cZL4QOiZEZfyWs755mtxv1V4E2UBbJHpNrhJ6FJtIULIon9Ksd0ajWNX8ogOgKvF%2FCV8tM4mIenNrLHafne68glraKOuCUiiCKfzdbaL%2BN5sJwwjt9dZJMSohr6JtG92QDmoKMUO9nYdDuERywFlhg4VlUvMLGKfro6TIi%2FXLliaWAKY%2B7qjoU8AbOPbMBi4LvpdFi5rkqIKVyqEDTpquE4tjc1lU0kM9Lkfo9G5%2Fv13NLmDwJVdBHCrCYiXrS9D90M0uavqVvpgTmlNwNoOB9r54ncLdlLlohf%2F32AAUOvvUZSvj1VVfeHotZ6GaUofkVoIcGyUC5T%2FwzwvmBPBjzbczdPGx%2FCcbfHcc87hMValRn%2FjEPYx9vqahZVoroGPlpNQZ%2F9tGqvLAVjeKpMdLW95gHqv1pOfF6yo0pny5U3vYcBdmVETMWkHS2Bu8RSpNEYOU6ugPIR8wz09U%2F%2BmVk2O7Sdas87A3yT66%2FryzjYoM1mwzbRnNhwYbdGb%2Byh%2FttWUgZwjqD4gnw7xfT%2FzQYDQNuawB%2FvMLXcg%2F7SBuHHTNIS5Lq6BB9RKFWoqsLAM3U5FF1aY7Iys5zx4kWQSVivU2o7LZW4VaG1bqkUAm3RQEG1oEVfOGIXjKLhTruTWivAJ4bYyfUQNCJPujg1ArSTCXvCdvJ6KBwTCBO8tMm3kDBMAOCm1iXcKtVlWZK2ocupd992FQj8MNjasNkGOqEBhomYeV7Jhx4uAFHju0xXcRtKa%2BTwnnsI98Q0H%2BSbg%2FRQxLv8xw5I4AgEng3pXOYNAn1VG7O3%2BFYjWcPkf8jwxbNPaQ7J2fBZAKIJD0wRcOoZiesG13LipxP6k5uLMYrvkZJzokBQ7aZNtZc2bAhsO5Lc0VTliOP05%2B%2BmXuSVOaLOai6nAh%2B9mrD%2FxpcKzWlOB5D8JPbYA%2BjqZDYURgMb0nw%3D&Expires=1798058934"
+    },
+    {
+      "id": "asset-weapon-glb",
+      "category": "weapon",
+      "name": "ARM-A1.glb",
+      "resPath": "res://assets/models/rifle_tactical_4k.glb",
+      "source": "Sketchfab API",
+      "externalUid": "187a36444ab646438cff3ef1f6fa90db",
+      "tripoTaskId": "",
+      "resolution": "4K",
+      "polyCount": 60994,
+      "boundingBoxMeters": [
+        0.12,
+        0.28,
+        0.92
+      ],
+      "rotationFixedDeg": 180,
+      "colliderGenerated": "StaticBody3D",
+      "downloadUrl": "https://sketchfab-prod-media.s3.amazonaws.com/archives/187a36444ab646438cff3ef1f6fa90db/glb/1a9db54885b840db9975dc0f4c2c5126/arm-a1.glb?AWSAccessKeyId=ASIAZ4EAQ242DUFKKBKU&Signature=Uy3CDVxGGJ8%2BnNJNwG0RGaxmYDo%3D&x-amz-security-token=IQoJb3JpZ2luX2VjEIT%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FwEaCWV1LXdlc3QtMSJIMEYCIQD7%2BPTK5UBSDt6n24fo2%2BWWkp95zjaEnvPYCyU2ksgPRgIhAP0kW%2BKdGYsyzZImahJiIvqv4CnXoP6MgSHQQuOZRGVYKsEFCEwQABoMNjc4ODc0MzcxODkyIgypOYVzJ%2FXi%2BGeaqugqngXJpDMlF8CQnYrbeJ1lEpo8DZPYex9zxvOx31JQMvJyclkyfDfwYlrwpLU4AapP38SfpmIqgNjjHAGwur3dg2Jt7uA8Ngh7QgG5b2dlgC9CDCSRfLmZK9JhkMaYbp3%2F5HmjaTtYyLSjs%2Fxpkr14jxPh%2BaEQcQmscjBmHiVG9xGWbJacjnS5FBq%2BVSoHL8sYy9uDLWwHivQ2YPw9CbqQPosKtrvmrUqIsncAJg5D4CRboYevO34yeHcwYdxvjsiKuWky2hHb9ORfq3Zy1QLTohSFklzLprioexn79ykfYUTKOIbn3vXix7wp%2FUu4fFbVTr2mlyCV0GvWd%2Bf1cYhCBlvmmyAkY7giZZWzfJNy3P4%2BBIBN6gqoMEgwAiNqomkyhP4%2BBTBJjgkyQaml20NiHsLGJGJ%2FWi0Izgct%2FMUYgybSDAjJtW6SYLYBSQ4G4eIRBnthR3Womra3aqpXYPc7Cohtbv68OkwPG51fL7FZTXCYaaWge%2BeGdHBCkYT2s0xMHiuXTcHwYAwwxOCWDNdIbYODCnx%2Beqo1o%2BvXv%2F8VKFx8NukSnpPApRG50DQCimbpi3HeT1%2BicaRo39qFFA6okEHUw%2FZXKmc%2Ba1%2BwJRSp4zqoasM0g7hmYLaL1wS5xehpJn99iDvv%2FMJ0lxQhg562W3azzjCxqxLT4JK9GTEl2pQB%2FfblV3G2ey2XlT6kq7nUceYbCD5xgrbEFY1k30l6nVvxcnc04pNyF%2F4rzRoeVF%2BN7LdNY%2FMO5FGDGlaeUnAp6laEXvElftbk8AF9PPfFayHXndJG9fI%2B%2F8gJfv%2FedW7N%2Fwmupgz7o8LnBN%2FipaknmSw5S09ipxjrC6zi42HIfVGpf7G3EXmFNENZnSunurkufsVUOY3A7NtTyFfz8O%2FIMIrEsNkGOqEB03lh83SS7YVZSLWe8lEoH6FU7kXmgRQNCcLocZibWOJ2UYTCDMMaqJje7pZGTXj79codMpCrf%2BNg6NC2%2BlP5TPbqbJpVaEq7D5Hm1O9a3cj24Q7Nqe%2BsNlKfaGRUjGCB%2B%2BWxiTH2%2BBMZZHl%2FoI2fk4FQm%2FqVzzjDzQtUzaG5xYp5FXUBfcKRIF5%2FCn2dgxoSl1IieUAM0Dxx92Vw6bI%2BPdc%3D&Expires=1798058934"
+    },
+    {
+      "id": "asset-env-glb",
+      "category": "environment",
+      "name": "Arabian_Sand_Dunes_Rocks_4K.glb",
+      "resPath": "res://assets/models/terrain_environment_4k.glb",
+      "source": "Sketchfab API",
+      "externalUid": "",
+      "tripoTaskId": "",
+      "resolution": "4K",
+      "polyCount": 312000,
+      "boundingBoxMeters": [
+        512,
+        48,
+        512
+      ],
+      "rotationFixedDeg": 0,
+      "colliderGenerated": "StaticBody3D",
+      "downloadUrl": ""
+    },
+    {
+      "id": "asset-audio-sfx",
+      "category": "audio",
+      "name": "V8_Engine_Desert_Wind.wav",
+      "resPath": "res://assets/audio/ambient_sfx.wav",
+      "source": "Audio Library",
+      "externalUid": "",
+      "tripoTaskId": "",
+      "resolution": "4K",
+      "polyCount": 0,
+      "boundingBoxMeters": [
+        0,
+        0,
+        0
+      ],
+      "rotationFixedDeg": 0,
+      "colliderGenerated": "AudioStreamPlayer3D",
+      "downloadUrl": ""
+    },
+    {
+      "id": "asset-audio-athan",
+      "category": "audio",
+      "name": "Makkah_Al_Mukarramah_Athan.wav",
+      "resPath": "res://assets/audio/makkah_athan.wav",
+      "source": "Audio Library",
+      "externalUid": "",
+      "tripoTaskId": "",
+      "resolution": "4K",
+      "polyCount": 0,
+      "boundingBoxMeters": [
+        0,
+        0,
+        0
+      ],
+      "rotationFixedDeg": 0,
+      "colliderGenerated": "AudioStreamPlayer3D",
+      "downloadUrl": ""
+    }
+  ]
+}

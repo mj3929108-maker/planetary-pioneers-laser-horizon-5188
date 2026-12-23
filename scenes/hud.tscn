@@ -1,0 +1,158 @@
+[gd_scene load_steps=2 format=3 uid="uid://omni_adaptive_hud"]
+
+[ext_resource type="Script" path="res://scripts/hud_adaptive_controller.gd" id="1_hud_gd"]
+
+[node name="AdaptiveHUD" type="CanvasLayer"]
+script = ExtResource("1_hud_gd")
+
+[node name="GpsRadarPanel" type="Panel" parent="."]
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 190.0
+offset_bottom = 120.0
+
+[node name="TelemetryLabel" type="Label" parent="GpsRadarPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+text = "GPS RADAR · 60 FPS · READY"
+
+[node name="CombatTouchGroup" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="FireBtn" type="Button" parent="CombatTouchGroup"]
+offset_left = 980.0
+offset_top = 500.0
+offset_right = 1120.0
+offset_bottom = 560.0
+text = "FIRE"
+
+[node name="ScopeBtn" type="Button" parent="CombatTouchGroup"]
+offset_left = 980.0
+offset_top = 425.0
+offset_right = 1120.0
+offset_bottom = 485.0
+text = "SCOPE 2x/4x/8x"
+
+[node name="HolsterBtn" type="Button" parent="CombatTouchGroup"]
+offset_left = 820.0
+offset_top = 500.0
+offset_right = 960.0
+offset_bottom = 560.0
+text = "HOLSTER"
+
+[node name="EnterVehBtn" type="Button" parent="CombatTouchGroup"]
+offset_left = 820.0
+offset_top = 425.0
+offset_right = 960.0
+offset_bottom = 485.0
+text = "DRIVE 4x4"
+
+[node name="PrayerBtn" type="Button" parent="CombatTouchGroup"]
+offset_left = 24.0
+offset_top = 500.0
+offset_right = 170.0
+offset_bottom = 560.0
+text = "ATHAN / WUDU"
+
+[node name="VehicleTouchGroup" type="Control" parent="."]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="ThrottlePedal" type="Button" parent="VehicleTouchGroup"]
+offset_left = 980.0
+offset_top = 490.0
+offset_right = 1120.0
+offset_bottom = 565.0
+text = "GAS 100%"
+
+[node name="BrakePedal" type="Button" parent="VehicleTouchGroup"]
+offset_left = 830.0
+offset_top = 490.0
+offset_right = 960.0
+offset_bottom = 565.0
+text = "BRAKE / REV"
+
+[node name="GearCycleBtn" type="Button" parent="VehicleTouchGroup"]
+offset_left = 980.0
+offset_top = 410.0
+offset_right = 1120.0
+offset_bottom = 470.0
+text = "GEAR D"
+
+[node name="TransferCaseBtn" type="Button" parent="VehicleTouchGroup"]
+offset_left = 830.0
+offset_top = 410.0
+offset_right = 960.0
+offset_bottom = 470.0
+text = "4H / 4L / DIFF"
+
+[node name="DeflateTireBtn" type="Button" parent="VehicleTouchGroup"]
+offset_left = 24.0
+offset_top = 410.0
+offset_right = 170.0
+offset_bottom = 470.0
+text = "PSI DEFLATE"
+
+[node name="WinchBtn" type="Button" parent="VehicleTouchGroup"]
+offset_left = 190.0
+offset_top = 410.0
+offset_right = 330.0
+offset_bottom = 470.0
+text = "WINCH"
+
+[node name="Doors65Btn" type="Button" parent="VehicleTouchGroup"]
+offset_left = 24.0
+offset_top = 490.0
+offset_right = 170.0
+offset_bottom = 550.0
+text = "DOORS 65°"
+
+[node name="ExitVehBtn" type="Button" parent="VehicleTouchGroup"]
+offset_left = 190.0
+offset_top = 490.0
+offset_right = 330.0
+offset_bottom = 550.0
+text = "EXIT CAR"
+
+[node name="FlightTouchGroup" type="Control" parent="."]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="AfterburnerBtn" type="Button" parent="FlightTouchGroup"]
+offset_left = 980.0
+offset_top = 490.0
+offset_right = 1120.0
+offset_bottom = 560.0
+text = "AFTERBURNER"
+
+[node name="MissileFireBtn" type="Button" parent="FlightTouchGroup"]
+offset_left = 820.0
+offset_top = 490.0
+offset_right = 960.0
+offset_bottom = 560.0
+text = "LAUNCH"
+
+[connection signal="pressed" from="CombatTouchGroup/ScopeBtn" to="." method="_on_scope_pressed"]
+[connection signal="pressed" from="CombatTouchGroup/HolsterBtn" to="." method="_on_holster_pressed"]
+[connection signal="pressed" from="CombatTouchGroup/EnterVehBtn" to="." method="_on_enter_vehicle_pressed"]
+[connection signal="pressed" from="CombatTouchGroup/PrayerBtn" to="." method="_on_athan_pressed"]
+[connection signal="pressed" from="VehicleTouchGroup/GearCycleBtn" to="." method="_on_gear_cycle_pressed"]
+[connection signal="pressed" from="VehicleTouchGroup/TransferCaseBtn" to="." method="_on_transfer_cycle_pressed"]
+[connection signal="pressed" from="VehicleTouchGroup/DeflateTireBtn" to="." method="_on_deflate_pressed"]
+[connection signal="pressed" from="VehicleTouchGroup/WinchBtn" to="." method="_on_winch_pressed"]
+[connection signal="pressed" from="VehicleTouchGroup/Doors65Btn" to="." method="_on_doors_pressed"]
+[connection signal="pressed" from="VehicleTouchGroup/ExitVehBtn" to="." method="_on_exit_vehicle_pressed"]

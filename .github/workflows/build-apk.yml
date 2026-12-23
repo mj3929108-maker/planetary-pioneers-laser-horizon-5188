@@ -1,0 +1,62 @@
+name: Build Signed Godot 4 Android APK
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+jobs:
+  export-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Godot 4 Project
+        uses: actions/checkout@v4
+
+      - name: Checkout godot-cpp (4.3)
+        uses: actions/checkout@v4
+        with:
+          repository: godotengine/godot-cpp
+          ref: godot-4.3-stable
+          path: godot-cpp
+
+      - name: Setup Android SDK & NDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android NDK & SCons
+        run: |
+          sdkmanager --install "ndk;26.3.11579264"
+          python3 -m pip install --upgrade scons
+
+      - name: Compile C++ GDExtension (Linux Headless + Android ARM64)
+        run: |
+          mkdir -p bin
+          export ANDROID_NDK_HOME="$ANDROID_SDK_ROOT/ndk/26.3.11579264"
+          scons platform=linux target=template_release arch=x86_64 -j$(nproc)
+          scons platform=android target=template_release arch=arm64 -j$(nproc)
+
+      - name: Harvest 4K PBR .glb Assets (Fresh Tokens)
+        env:
+          SKETCHFAB_API_TOKEN: ${{ secrets.SKETCHFAB_API_TOKEN }}
+          TRIPO3D_API_KEY: ${{ secrets.TRIPO3D_API_KEY }}
+        run: bash scripts/fetch_assets.sh
+
+      - name: Setup Godot 4.3 Headless & Android Templates
+        uses: chickensoft-games/setup-godot@v2
+        with:
+          version: 4.3.0
+          use-dotnet: false
+
+      - name: Generate Release Signing Keystore
+        run: |
+          mkdir -p build/android
+          keytool -genkey -v -keystore build/android/release.keystore -alias omnigame -keyalg RSA -keysize 2048 -validity 10000 -storepass omnigame123 -keypass omnigame123 -dname "CN=OmniGame,O=OmniGameStudio,C=SA"
+
+      - name: Godot 4 Headless Import & Export Signed APK
+        run: |
+          godot --headless --import --quit
+          godot --headless --export-release "Android" build/android/Planetary_Pioneers:_Laser_Horizon.apk
+
+      - name: Upload Signed APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Planetary_Pioneers:_Laser_Horizon-Signed-APK
+          path: build/android/*.apk

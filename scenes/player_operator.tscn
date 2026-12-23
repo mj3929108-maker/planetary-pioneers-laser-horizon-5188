@@ -1,0 +1,65 @@
+[gd_scene load_steps=6 format=3 uid="uid://omni_player_operator"]
+
+[ext_resource type="Script" path="res://scripts/player_ik_holster.gd" id="1_player_gd"]
+[ext_resource type="PackedScene" path="res://assets/models/operator_ik_4k.glb" id="2_char_glb"]
+[ext_resource type="PackedScene" path="res://assets/models/rifle_tactical_4k.glb" id="3_rifle_glb"]
+
+[sub_resource type="CapsuleShape3D" id="PlayerCapsule_01"]
+radius = 0.38
+height = 1.82
+
+[node name="PlayerOperator" type="CharacterBody3D"]
+script = ExtResource("1_player_gd")
+skeleton_ik_left_foot = NodePath("OperatorGLB/Skeleton3D/LeftFootIK")
+skeleton_ik_right_foot = NodePath("OperatorGLB/Skeleton3D/RightFootIK")
+skeleton_ik_left_hand = NodePath("OperatorGLB/Skeleton3D/LeftHandIK")
+skeleton_ik_right_hand = NodePath("OperatorGLB/Skeleton3D/RightHandIK")
+spine_holster_mount = NodePath("OperatorGLB/Skeleton3D/SpineHolsterAttachment")
+waist_pistol_mount = NodePath("OperatorGLB/Skeleton3D/WaistPistolAttachment")
+primary_rifle = NodePath("OperatorGLB/Skeleton3D/RightHandAttachment/PrimaryRifle")
+scope_camera = NodePath("CameraBoom/ScopeCamera")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.91, 0)
+shape = SubResource("PlayerCapsule_01")
+
+[node name="OperatorGLB" parent="." instance=ExtResource("2_char_glb")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 0)
+
+[node name="Skeleton3D" type="Skeleton3D" parent="OperatorGLB"]
+
+[node name="LeftFootIK" type="SkeletonIK3D" parent="OperatorGLB/Skeleton3D"]
+process_priority = 1
+root_bone = &"LeftUpLeg"
+tip_bone = &"LeftFoot"
+
+[node name="RightFootIK" type="SkeletonIK3D" parent="OperatorGLB/Skeleton3D"]
+process_priority = 1
+root_bone = &"RightUpLeg"
+tip_bone = &"RightFoot"
+
+[node name="LeftHandIK" type="SkeletonIK3D" parent="OperatorGLB/Skeleton3D"]
+root_bone = &"LeftShoulder"
+tip_bone = &"LeftHand"
+
+[node name="RightHandIK" type="SkeletonIK3D" parent="OperatorGLB/Skeleton3D"]
+root_bone = &"RightShoulder"
+tip_bone = &"RightHand"
+
+[node name="SpineHolsterAttachment" type="BoneAttachment3D" parent="OperatorGLB/Skeleton3D"]
+bone_name = &"Spine2"
+
+[node name="WaistPistolAttachment" type="BoneAttachment3D" parent="OperatorGLB/Skeleton3D"]
+bone_name = &"Hips"
+
+[node name="RightHandAttachment" type="BoneAttachment3D" parent="OperatorGLB/Skeleton3D"]
+bone_name = &"RightHand"
+
+[node name="PrimaryRifle" parent="OperatorGLB/Skeleton3D/RightHandAttachment" instance=ExtResource("3_rifle_glb")]
+
+[node name="CameraBoom" type="SpringArm3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.55, 0)
+spring_length = 2.8
+
+[node name="ScopeCamera" type="Camera3D" parent="CameraBoom"]
+fov = 75.0

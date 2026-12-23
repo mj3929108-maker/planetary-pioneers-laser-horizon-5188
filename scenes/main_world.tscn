@@ -1,0 +1,71 @@
+[gd_scene load_steps=10 format=3 uid="uid://omni_main_world"]
+
+[ext_resource type="Script" path="res://scripts/world_director.gd" id="1_director"]
+[ext_resource type="Script" path="res://scripts/chunk_streamer.gd" id="2_streamer"]
+[ext_resource type="PackedScene" path="res://assets/models/terrain_environment_4k.glb" id="3_env_glb"]
+[ext_resource type="PackedScene" path="res://scenes/player_operator.tscn" id="4_player"]
+[ext_resource type="PackedScene" path="res://scenes/vehicle_4x4.tscn" id="5_vehicle"]
+[ext_resource type="PackedScene" path="res://scenes/hud.tscn" id="6_hud"]
+[ext_resource type="Script" path="res://scripts/custom_game_mechanics.gd" id="7_custom"]
+[ext_resource type="AudioStream" path="res://assets/audio/makkah_athan.wav" id="8_athan"]
+
+[sub_resource type="ProceduralSkyMaterial" id="SkyMat_01"]
+sky_horizon_color = Color(0.68, 0.56, 0.44, 1)
+ground_horizon_color = Color(0.32, 0.25, 0.19, 1)
+
+[sub_resource type="Sky" id="Sky_01"]
+sky_material = SubResource("SkyMat_01")
+
+[sub_resource type="Environment" id="Env_01"]
+background_mode = 2
+sky = SubResource("Sky_01")
+tonemap_mode = 3
+ssr_enabled = true
+ssao_enabled = true
+volumetric_fog_enabled = true
+
+[sub_resource type="WorldBoundaryShape3D" id="GroundCol_01"]
+
+[node name="MainWorld" type="Node3D"]
+script = ExtResource("1_director")
+sun_light = NodePath("SunLight")
+rain_particles = NodePath("RainParticles")
+athan_player = NodePath("MakkahAthanAudio")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Env_01")
+
+[node name="SunLight" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.866, -0.353, 0.353, 0, 0.707, 0.707, -0.5, -0.612, 0.612, 0, 48, 0)
+light_energy = 1.45
+shadow_enabled = true
+
+[node name="EnvironmentGLB" parent="." instance=ExtResource("3_env_glb")]
+
+[node name="GroundStaticBody" type="StaticBody3D" parent="."]
+
+[node name="GroundCollision" type="CollisionShape3D" parent="GroundStaticBody"]
+shape = SubResource("GroundCol_01")
+
+[node name="ChunkStreamer" type="Node3D" parent="."]
+script = ExtResource("2_streamer")
+player_target = NodePath("../PlayerOperator")
+
+[node name="CustomGameMechanics" type="Node3D" parent="."]
+script = ExtResource("7_custom")
+
+[node name="PlayerOperator" parent="." instance=ExtResource("4_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 4)
+
+[node name="Vehicle4x4" parent="." instance=ExtResource("5_vehicle")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 4.5, 0.15, 0)
+
+[node name="RainParticles" type="GPUParticles3D" parent="."]
+emitting = false
+amount = 2400
+
+[node name="MakkahAthanAudio" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("8_athan")
+unit_size = 35.0
+
+[node name="AdaptiveHUD" parent="." instance=ExtResource("6_hud")]

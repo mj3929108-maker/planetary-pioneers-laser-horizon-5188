@@ -1,0 +1,53 @@
+[gd_scene load_steps=4 format=3 uid="uid://omni_vehicle_4x4"]
+
+[ext_resource type="Script" path="res://scripts/vehicle_controller.gd" id="1_veh_gd"]
+[ext_resource type="PackedScene" path="res://assets/models/vehicle_hero_4k.glb" id="2_veh_glb"]
+
+[sub_resource type="ConvexPolygonShape3D" id="VehChassisCol_01"]
+points = PackedVector3Array(-1.05, 0.35, -2.3, 1.05, 0.35, -2.3, -1.05, 0.35, 2.3, 1.05, 0.35, 2.3, -0.95, 1.85, -1.8, 0.95, 1.85, -1.8, -0.95, 1.85, 1.4, 0.95, 1.85, 1.4)
+
+[node name="Vehicle4x4" type="OmniVehicleSoftBody"]
+mass = 2350.0
+continuous_cd = true
+script = ExtResource("1_veh_gd")
+
+[node name="ChassisCollision" type="CollisionShape3D" parent="."]
+shape = SubResource("VehChassisCol_01")
+
+[node name="VehicleBodyGLB" parent="." instance=ExtResource("2_veh_glb")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 0)
+
+[node name="WheelFL" type="VehicleWheel3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.98, 0.45, 1.48)
+use_as_traction = true
+use_as_steering = true
+wheel_radius = 0.44
+suspension_travel = 0.28
+
+[node name="WheelFR" type="VehicleWheel3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.98, 0.45, 1.48)
+use_as_traction = true
+use_as_steering = true
+wheel_radius = 0.44
+suspension_travel = 0.28
+
+[node name="WheelRL" type="VehicleWheel3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.98, 0.45, -1.42)
+use_as_traction = true
+wheel_radius = 0.44
+suspension_travel = 0.28
+
+[node name="WheelRR" type="VehicleWheel3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.98, 0.45, -1.42)
+use_as_traction = true
+wheel_radius = 0.44
+suspension_travel = 0.28
+
+[node name="LeftDoorHinge" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.04, 1.05, 0.72)
+
+[node name="RightDoorHinge" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.04, 1.05, 0.72)
+
+[node name="WinchAnchor" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.72, 2.48)
